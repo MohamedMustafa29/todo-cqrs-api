@@ -1,30 +1,28 @@
-@baseUrl=https://localhost:7227
-@todoId=0c9c8ded-278d-4e16-a21f-2fc473c233a8
-###
-GET {{baseUrl}}/api/todos
-
-###
-GET {{baseUrl}}/api/todos/{{todoId}}
-###
+@baseUrl = https://localhost:7227
+# Replace with an existing ID from GET /api/todos or the Location header returned by POST /api/todos
+@todoId = 2636d688-0d8c-44dd-a81a-439569273fd8
+### Create Todo
 POST {{baseUrl}}/api/todos
-Content-Type:application/json
+Content-Type: application/json
 
 {
-    "Title":"Study To Final"
+  "title": "Practice Clean Architecture"
 }
 
-###
+### Get All Todos
+GET {{baseUrl}}/api/todos
+
+### Get Todo By Id
+GET {{baseUrl}}/api/todos/{{todoId}}
+
+### Update Todo
 PUT {{baseUrl}}/api/todos/{{todoId}}
 Content-Type: application/json
 
 {
-    "Title":"Study New Course",
-    "Completed":true
+  "title": "Complete CQRS API",
+  "completed": true
 }
 
-###
-DELETE  {{baseUrl}}/api/todos/{{todoId}}
-
-
-
-
+### Delete Todo
+DELETE {{baseUrl}}/api/todos/{{todoId}}
