@@ -1,0 +1,30 @@
+@baseUrl=https://localhost:7227
+@todoId=0c9c8ded-278d-4e16-a21f-2fc473c233a8
+###
+GET {{baseUrl}}/api/todos
+
+###
+GET {{baseUrl}}/api/todos/{{todoId}}
+###
+POST {{baseUrl}}/api/todos
+Content-Type:application/json
+
+{
+    "Title":"Study To Final"
+}
+
+###
+PUT {{baseUrl}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+    "Title":"Study New Course",
+    "Completed":true
+}
+
+###
+DELETE  {{baseUrl}}/api/todos/{{todoId}}
+
+
+
+
